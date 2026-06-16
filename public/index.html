@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>👑 إمبراطورية أحمد - الموقع الملكي</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- شاشة الحماية المتحركة -->
+    <div id="securityScreen">
+        <div class="royal-crown">👑</div>
+        <h1 class="glow-text">إمبراطورية أحمد</h1>
+        <div class="shield-container">
+            <div class="shield-bar"></div>
+            <div class="shield-icons">
+                <i class="fas fa-shield-alt"></i>
+                <i class="fas fa-lock"></i>
+                <i class="fas fa-robot"></i>
+            </div>
+        </div>
+        <p class="security-text">🔐 تشغيل AES-256 & Cloudflare DDoS Protection</p>
+        <p class="security-sub">تم التحقق من المفتاح: 290d9da4b0e8dbff9dca9173a2c2f6cf</p>
+        <div class="loading-dots">
+            <span></span><span></span><span></span>
+        </div>
+    </div>
+
+    <!-- الموقع الرئيسي -->
+    <div id="mainContent" style="display:none;">
+        <!-- القائمة الملكية -->
+        <nav class="navbar">
+            <div class="logo">
+                <i class="fas fa-crown"></i>
+                <span>إمبراطورية أحمد</span>
+            </div>
+            <div class="nav-links">
+                <a href="#" onclick="showPage('dashboard')"><i class="fas fa-chart-line"></i> لوحة التحكم</a>
+                <a href="#" onclick="showPage('orders')"><i class="fas fa-rocket"></i> الطلبات</a>
+                <a href="#" onclick="showPage('wallet')"><i class="fas fa-wallet"></i> المحفظة</a>
+                <a href="#" onclick="showPage('vip')"><i class="fas fa-crown"></i> الموردين VIP</a>
+                <a href="#" onclick="showPage('security')"><i class="fas fa-shield-alt"></i> الأمان</a>
+                <a href="#" onclick="showPage('support')"><i class="fas fa-headset"></i> الدعم</a>
+            </div>
+            <div class="user-menu">
+                <span class="user-avatar"><i class="fas fa-user"></i></span>
+                <span id="userRank">إمبراطوري</span>
+            </div>
+        </nav>
+
+        <!-- لوحة التحكم -->
+        <div id="dashboard" class="page active">
+            <h1 class="page-title"><i class="fas fa-chart-pie"></i> لوحة التحكم الملكية</h1>
+            <div class="stats-grid">
+                <div class="stat-card gold">
+                    <div class="stat-icon"><i class="fas fa-coins"></i></div>
+                    <h3>💰 الرصيد</h3>
+                    <span id="balance">4,500.75</span> USD
+                </div>
+                <div class="stat-card red">
+                    <div class="stat-icon"><i class="fas fa-tasks"></i></div>
+                    <h3>📊 طلبات اليوم</h3>
+                    <span id="todayOrders">42</span>
+                </div>
+                <div class="stat-card purple">
+                    <div class="stat-icon"><i class="fas fa-star"></i></div>
+                    <h3>⭐ الرتبة</h3>
+                    <span id="rank">إمبراطوري</span>
+                </div>
+                <div class="stat-card blue">
+                    <div class="stat-icon"><i class="fas fa-gift"></i></div>
+                    <h3>🎁 البونص</h3>
+                    <span id="bonus">7%</span>
+                </div>
+            </div>
+            <div class="chart-container">
+                <canvas id="mainChart"></canvas>
+            </div>
+        </div>
+
+        <!-- الطلبات -->
+        <div id="orders" class="page" style="display:none;">
+            <h1 class="page-title"><i class="fas fa-rocket"></i> إنشاء أمر ملكي</h1>
+            <div class="order-form">
+                <div class="form-group">
+                    <label><i class="fas fa-link"></i> رابط الخدمة</label>
+                    <input type="text" id="link" placeholder="رابط الخدمة (Instagram/Telegram/TikTok)">
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-hashtag"></i> الكمية</label>
+                    <input type="number" id="qty" placeholder="1000">
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-bolt"></i> نوع الخدمة</label>
+                    <select id="serviceType">
+                        <option value="fast">⚡ سريع (Premium)</option>
+                        <option value="medium">🔄 متوسط</option>
+                        <option value="slow">🐢 بطيء (اقتصادي)</option>
+                    </select>
+                </div>
+                <button class="btn-royal" onclick="placeOrder()">
+                    <i class="fas fa-crown"></i> تنفيذ الأمر
+                </button>
+                <div id="orderResult" class="result-box"></div>
+            </div>
+        </div>
+
+        <!-- المحفظة -->
+        <div id="wallet" class="page" style="display:none;">
+            <h1 class="page-title"><i class="fas fa-wallet"></i> المحفظة الرقمية</h1>
+            <div class="wallet-grid">
+                <div class="wallet-card gold">
+                    <i class="fas fa-university"></i>
+                    <h3>بنك الرافدين</h3>
+                    <p>حوالة مصرفية</p>
+                </div>
+                <div class="wallet-card green">
+                    <i class="fas fa-mobile-alt"></i>
+                    <h3>زين كاش</h3>
+                    <p>077860333563</p>
+                </div>
+                <div class="wallet-card purple">
+                    <i class="fas fa-key"></i>
+                    <h3>مفتاح</h3>
+                    <p>07732554772</p>
+                </div>
+            </div>
+            <div class="payment-actions">
+                <button class="btn-royal" onclick="withdrawMoney()"><i class="fas fa-arrow-down"></i> سحب الأموال</button>
+                <button class="btn-royal" onclick="depositMoney()"><i class="fas fa-arrow-up"></i> إيداع</button>
+            </div>
+        </div>
+
+        <!-- VIP -->
+        <div id="vip" class="page" style="display:none;">
+            <h1 class="page-title"><i class="fas fa-crown"></i> خدمات الموردين VIP</h1>
+            <div class="vip-grid">
+                <div class="vip-card gold">
+                    <i class="fab fa-instagram"></i>
+                    <h3>Instagram VIP</h3>
+                    <p>خصم 20%</p>
+                </div>
+                <div class="vip-card red">
+                    <i class="fab fa-tiktok"></i>
+                    <h3>TikTok VIP</h3>
+                    <p>خصم 25%</p>
+                </div>
+                <div class="vip-card blue">
+                    <i class="fab fa-telegram"></i>
+                    <h3>Telegram VIP</h3>
+                    <p>خصم 30%</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- الأمان -->
+        <div id="security" class="page" style="display:none;">
+            <h1 class="page-title"><i class="fas fa-shield-alt"></i> مركز الحماية</h1>
+            <div class="security-grid">
+                <div class="security-box green">
+                    <i class="fas fa-check-circle"></i>
+                    <h3>AES-256 Encryption</h3>
+                    <p>تشفير كامل للبيانات</p>
+                </div>
+                <div class="security-box red">
+                    <i class="fas fa-shield-alt"></i>
+                    <h3>Cloudflare DDoS</h3>
+                    <p>حماية من الهجمات</p>
+                </div>
+                <div class="security-box gold">
+                    <i class="fas fa-fingerprint"></i>
+                    <h3>SHA-256 Hash</h3>
+                    <p>تشفير كلمات المرور</p>
+                </div>
+                <div class="security-box blue">
+                    <i class="fas fa-robot"></i>
+                    <h3>AI Fraud Detection</h3>
+                    <p>كشف الاحتيال بالذكاء</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- الدعم -->
+        <div id="support" class="page" style="display:none;">
+            <h1 class="page-title"><i class="fas fa-headset"></i> مركز الدعم</h1>
+            <div class="support-container">
+                <div class="chat-box">
+                    <div class="chat-header">
+                        <i class="fas fa-robot"></i> البوت الذكي
+                    </div>
+                    <div class="chat-messages" id="chatMessages">
+                        <div class="message bot">مرحباً بك في إمبراطورية أحمد! كيف يمكنني مساعدتك؟</div>
+                    </div>
+                    <div class="chat-input">
+                        <input type="text" id="chatInput" placeholder="اكتب سؤالك هنا...">
+                        <button onclick="sendMessage()"><i class="fas fa-paper-plane"></i></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
